@@ -1,0 +1,5 @@
+<Solution>
+  <Folder Name="/backend/">
+    <Project Path="backend/PlaceX.API/PlaceX.API.csproj" />
+  </Folder>
+</Solution>

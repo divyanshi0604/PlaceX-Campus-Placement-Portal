@@ -1,0 +1,67 @@
+
+using Microsoft.EntityFrameworkCore;
+using PlaceX.API.Models;
+
+namespace PlaceX.API.Data
+{
+    public class AppDbContext : DbContext
+    {
+        public AppDbContext(DbContextOptions<AppDbContext> options)
+            : base(options)
+        {
+        }
+
+        public DbSet<User> Users { get; set; }
+
+        public DbSet<Job> Jobs { get; set; }
+
+        public DbSet<JobApplication> JobApplications { get; set; }
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+
+            modelBuilder.Entity<User>()
+                .HasIndex(u => u.Email)
+                .IsUnique();
+
+            modelBuilder.Entity<User>()
+                .Property(u => u.CGPA)
+                .HasPrecision(4, 2);
+
+            modelBuilder.Entity<Job>()
+                .Property(j => j.Salary)
+                .HasPrecision(12, 2);
+
+            modelBuilder.Entity<Job>()
+                .Property(j => j.MinCGPA)
+                .HasPrecision(4, 2);
+
+            // Recruiter to Jobs
+            modelBuilder.Entity<Job>()
+                .HasOne(j => j.Recruiter)
+                .WithMany()
+                .HasForeignKey(j => j.RecruiterId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            // Job to Applications
+            modelBuilder.Entity<JobApplication>()
+                .HasOne(a => a.Job)
+                .WithMany(j => j.Applications)
+                .HasForeignKey(a => a.JobId)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            // Student to Applications
+            modelBuilder.Entity<JobApplication>()
+                .HasOne(a => a.Student)
+                .WithMany()
+                .HasForeignKey(a => a.StudentId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            // Prevent duplicate applications
+            modelBuilder.Entity<JobApplication>()
+                .HasIndex(a => new { a.JobId, a.StudentId })
+                .IsUnique();
+        }
+    }
+}

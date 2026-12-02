@@ -1,0 +1,183 @@
+
+<div class="register-page">
+  <aside class="register-side">
+    <a routerLink="/" class="brand">PlaceX <span>AI</span></a>
+
+    <div class="side-content">
+      <span class="eyebrow">BUILD YOUR FUTURE</span>
+      <h1>Every great career starts with an opportunity.</h1>
+      <p>
+        Join a smarter placement ecosystem connecting
+        students, recruiters and institutions.
+      </p>
+
+      <div class="side-feature">
+        <span>✦</span>
+        AI-powered career recommendations
+      </div>
+      <div class="side-feature">
+        <span>✦</span>
+        Centralized placement management
+      </div>
+      <div class="side-feature">
+        <span>✦</span>
+        Transparent application tracking
+      </div>
+    </div>
+
+    <small>PlaceX AI · Smart Campus Placement Platform</small>
+  </aside>
+
+  <main class="register-main">
+    <div class="register-card">
+      <a routerLink="/" class="mobile-brand">PlaceX <span>AI</span></a>
+
+      <div class="heading">
+        <span class="eyebrow">GET STARTED</span>
+        <h2>Create your account</h2>
+        <p>Join PlaceX AI and start your journey.</p>
+      </div>
+
+      <div class="role-selector">
+        <button type="button"
+                [class.active]="role === 'Student'"
+                (click)="role = 'Student'; message = ''">
+          🎓 Student
+        </button>
+
+        <button type="button"
+                [class.active]="role === 'Recruiter'"
+                (click)="role = 'Recruiter'; message = ''">
+          💼 Recruiter
+        </button>
+      </div>
+
+      <form (ngSubmit)="onRegister()" #registerForm="ngForm">
+        <div class="field">
+          <label>Full Name</label>
+          <input type="text"
+                 name="fullName"
+                 [(ngModel)]="fullName"
+                 placeholder="Enter your full name"
+                 required
+                 minlength="2">
+        </div>
+
+        <div class="field">
+          <label>Email Address</label>
+          <input type="email"
+                 name="email"
+                 [(ngModel)]="email"
+                 placeholder="you@example.com"
+                 required
+                 email>
+        </div>
+
+        @if (role === 'Student') {
+        <div class="section-label">ACADEMIC DETAILS</div>
+
+        <div class="field">
+          <label>Branch / Department</label>
+          <select name="branch" [(ngModel)]="branch" required>
+            <option value="" disabled>Select your branch</option>
+            <option value="CSE">Computer Science Engineering</option>
+            <option value="IT">Information Technology</option>
+            <option value="ECE">Electronics & Communication</option>
+            <option value="ME">Mechanical Engineering</option>
+            <option value="EE">Electrical Engineering</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label>Current CGPA</label>
+            <input type="number"
+                   name="cgpa"
+                   [(ngModel)]="cgpa"
+                   placeholder="e.g. 8.2"
+                   min="0"
+                   max="10"
+                   step="0.01"
+                   required>
+          </div>
+
+          <div class="field">
+            <label>Graduation Year</label>
+            <select name="graduationYear" [(ngModel)]="graduationYear" required>
+              <option [ngValue]="2026">2026</option>
+              <option [ngValue]="2027">2027</option>
+              <option [ngValue]="2028">2028</option>
+              <option [ngValue]="2029">2029</option>
+              <option [ngValue]="2030">2030</option>
+            </select>
+          </div>
+        </div>
+        }
+
+        @if (role === 'Recruiter') {
+        <div class="section-label">COMPANY DETAILS</div>
+
+        <div class="field">
+          <label>Company Name</label>
+          <input type="text"
+                 name="companyName"
+                 [(ngModel)]="companyName"
+                 placeholder="Enter company name"
+                 required>
+        </div>
+
+        <div class="field">
+          <label>Your Designation</label>
+          <input type="text"
+                 name="designation"
+                 [(ngModel)]="designation"
+                 placeholder="e.g. HR Manager"
+                 required>
+        </div>
+        }
+
+        <div class="section-label">SECURITY</div>
+
+        <div class="field">
+          <label>Password</label>
+          <input type="password"
+                 name="password"
+                 [(ngModel)]="password"
+                 placeholder="Minimum 8 characters"
+                 minlength="8"
+                 required>
+        </div>
+
+        <div class="field">
+          <label>Confirm Password</label>
+          <input type="password"
+                 name="confirmPassword"
+                 [(ngModel)]="confirmPassword"
+                 placeholder="Re-enter your password"
+                 required>
+        </div>
+
+        <p class="message"
+           [class.success]="messageType === 'success'"
+           [class.error]="messageType === 'error'"
+           *ngIf="message">
+          {{ message }}
+        </p>
+
+        <button type="submit"
+                class="submit-btn"
+                [disabled]="registerForm.invalid">
+          Create {{ role }} Account →
+        </button>
+      </form>
+
+      <p class="login-text">
+        Already have an account?
+        <a routerLink="/login">Sign In</a>
+      </p>
+
+      <a routerLink="/" class="back-link">← Back to Home</a>
+    </div>
+  </main>
+</div>

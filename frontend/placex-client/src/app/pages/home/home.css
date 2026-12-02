@@ -1,0 +1,255 @@
+
+:host {
+  display: block;
+  color: #172033;
+  font-family: Arial, sans-serif;
+}
+
+.navbar {
+  height: 76px;
+  padding: 0 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: white;
+}
+
+.brand {
+  font-size: 27px;
+  font-weight: 800;
+  color: #172554;
+}
+
+  .brand span, .hero h1 span {
+    color: #5267ed;
+  }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+  .nav-links a, .role-card a {
+    text-decoration: none;
+    color: #334155;
+    font-weight: 600;
+  }
+
+.signup-btn, .primary-btn {
+  background: #5267ed;
+  color: white !important;
+  padding: 13px 22px;
+  border-radius: 9px;
+}
+
+.hero {
+  min-height: 550px;
+  padding: 70px 10%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+  background: linear-gradient(120deg, #f4f6ff, #eef4ff);
+}
+
+.hero-content {
+  max-width: 590px;
+}
+
+.tag, .section-heading span {
+  color: #5267ed;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 5vw, 65px);
+  line-height: 1.12;
+  margin: 22px 0;
+  color: #172554;
+}
+
+.hero-content > p, .section-heading p {
+  color: #64748b;
+  line-height: 1.8;
+  font-size: 16px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 15px;
+  margin-top: 30px;
+}
+
+.primary-btn, .secondary-btn {
+  text-decoration: none;
+  font-weight: 700;
+  padding: 15px 22px;
+  border-radius: 9px;
+}
+
+.secondary-btn {
+  border: 1px solid #cbd5e1;
+  color: #334155;
+  background: white;
+}
+
+.stats {
+  display: flex;
+  gap: 35px;
+  margin-top: 45px;
+}
+
+  .stats div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .stats strong {
+    font-size: 23px;
+    color: #5267ed;
+  }
+
+  .stats small {
+    color: #64748b;
+  }
+
+.hero-visual {
+  width: 390px;
+  max-width: 100%;
+}
+
+.visual-card {
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 22px;
+  padding: 35px;
+  box-shadow: 0 25px 60px #263b701a;
+}
+
+.visual-icon {
+  width: 55px;
+  height: 55px;
+  border-radius: 15px;
+  display: grid;
+  place-items: center;
+  color: white;
+  background: #5267ed;
+  font-size: 28px;
+}
+
+.visual-card h3 {
+  margin-top: 25px;
+  color: #172554;
+}
+
+.visual-card p {
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.match {
+  background: #f1f5ff;
+  padding: 14px;
+  margin-top: 12px;
+  border-radius: 9px;
+  color: #4056c9;
+  font-weight: 600;
+}
+
+.roles {
+  padding: 80px 8%;
+  background: white;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+  .section-heading h2 {
+    font-size: 36px;
+    color: #172554;
+  }
+
+.role-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+.role-card {
+  padding: 30px;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  transition: 0.25s;
+}
+
+  .role-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 35px #17255412;
+  }
+
+.role-icon {
+  font-size: 35px;
+}
+
+.role-card h3 {
+  color: #172554;
+  margin-top: 20px;
+}
+
+.role-card p {
+  color: #64748b;
+  line-height: 1.7;
+  min-height: 80px;
+}
+
+.role-card a {
+  color: #5267ed;
+}
+
+footer {
+  padding: 40px 8%;
+  background: #172554;
+  color: white;
+}
+
+  footer .brand {
+    color: white;
+  }
+
+  footer p, footer small {
+    color: #cbd5e1;
+  }
+
+@media (max-width: 800px) {
+  .hero {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 50px 7%;
+  }
+
+  .role-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .navbar {
+    padding: 0 5%;
+  }
+
+  .nav-links {
+    gap: 12px;
+  }
+
+    .nav-links a {
+      font-size: 12px;
+    }
+
+  .hero-visual {
+    width: 100%;
+  }
+}

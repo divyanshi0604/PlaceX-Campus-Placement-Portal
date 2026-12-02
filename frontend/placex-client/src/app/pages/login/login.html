@@ -1,0 +1,57 @@
+
+<div class="login-page">
+  <div class="login-left">
+    <a routerLink="/" class="brand">PlaceX <span>AI</span></a>
+
+    <div class="welcome">
+      <span class="tag">SMART CAMPUS PLACEMENT</span>
+      <h1>Your career journey starts here.</h1>
+      <p>Connect with opportunities, discover your potential and move closer to your dream career.</p>
+    </div>
+
+    <div class="bottom-text">Empowering careers through AI intelligence.</div>
+  </div>
+
+  <div class="login-right">
+    <div class="login-card">
+      <a routerLink="/" class="mobile-brand">PlaceX <span>AI</span></a>
+
+      <h2>Welcome Back!</h2>
+      <p class="subtitle">Sign in to continue to your account.</p>
+
+      <form (ngSubmit)="onLogin()">
+        <label>Select Your Portal</label>
+        <select name="role" [(ngModel)]="role" required>
+          <option value="Student">Student</option>
+          <option value="Recruiter">Recruiter</option>
+          <option value="Admin">Admin</option>
+        </select>
+
+        <label>Email Address</label>
+        <input type="email"
+               name="email"
+               [(ngModel)]="email"
+               placeholder="Enter your email"
+               required />
+
+        <label>Password</label>
+        <input type="password"
+               name="password"
+               [(ngModel)]="password"
+               placeholder="Enter your password"
+               required />
+
+        <button type="submit">Sign In →</button>
+      </form>
+
+      <p class="message" *ngIf="message">{{ message }}</p>
+
+      <p class="register-text">
+        Don't have an account?
+        <a routerLink="/register">Create Account</a>
+      </p>
+
+      <a routerLink="/" class="back-link">← Back to Home</a>
+    </div>
+  </div>
+</div>

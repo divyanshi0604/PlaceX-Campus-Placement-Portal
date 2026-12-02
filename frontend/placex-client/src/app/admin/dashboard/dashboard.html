@@ -1,0 +1,460 @@
+<div class="admin-dashboard">
+
+  <!-- HEADER -->
+  <header class="topbar">
+
+    <div class="brand">
+
+      <div class="brand-icon">P</div>
+
+      <div>
+        <h2>PlaceX AI</h2>
+        <span>Admin Control Panel</span>
+      </div>
+
+    </div>
+
+    <div class="topbar-right">
+
+      <span class="admin-label">
+        <span class="online-dot"></span>
+        Administrator
+      </span>
+
+      <button class="logout-btn" (click)="logout()">
+        <span>↪</span> Logout
+      </button>
+
+    </div>
+
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- WELCOME -->
+    <section class="welcome-section">
+
+      <div>
+        <p class="eyebrow">ADMINISTRATION</p>
+
+        <h1>Admin Dashboard</h1>
+
+        <p class="welcome-description">
+          Monitor platform activity and manage users, jobs and applications.
+        </p>
+      </div>
+
+      <button class="refresh-btn"
+              (click)="loadDashboard()"
+              [disabled]="loading">
+
+        <span>↻</span>
+
+        {{ loading ? 'Refreshing...' : 'Refresh Data' }}
+
+      </button>
+
+    </section>
+
+    <!-- SUCCESS MESSAGE -->
+    <div class="alert success-alert" *ngIf="successMessage">
+      <span>✓</span>
+      {{ successMessage }}
+    </div>
+
+    <!-- ERROR MESSAGE -->
+    <div class="alert error-alert" *ngIf="errorMessage">
+      <span>!</span>
+      {{ errorMessage }}
+    </div>
+
+    <!-- LOADING -->
+    <div class="loading-message" *ngIf="loading">
+      <span class="loader"></span>
+      Loading dashboard data...
+    </div>
+
+    <!-- STATISTICS -->
+    <section class="stats-grid">
+
+      <div class="stat-card students-card">
+
+        <div class="stat-top">
+          <div class="stat-icon">♙</div>
+          <span class="stat-tag">Students</span>
+        </div>
+
+        <h2>{{ stats?.totalStudents ?? students.length }}</h2>
+
+        <p>Total Registered Students</p>
+
+      </div>
+
+      <div class="stat-card recruiters-card">
+
+        <div class="stat-top">
+          <div class="stat-icon">▣</div>
+          <span class="stat-tag">Recruiters</span>
+        </div>
+
+        <h2>{{ stats?.totalRecruiters ?? recruiters.length }}</h2>
+
+        <p>Total Registered Recruiters</p>
+
+      </div>
+
+      <div class="stat-card jobs-card">
+
+        <div class="stat-top">
+          <div class="stat-icon">▤</div>
+          <span class="stat-tag">Jobs</span>
+        </div>
+
+        <h2>{{ stats?.totalJobs ?? jobs.length }}</h2>
+
+        <p>Total Posted Jobs</p>
+
+      </div>
+
+      <div class="stat-card applications-card">
+
+        <div class="stat-top">
+          <div class="stat-icon">▧</div>
+          <span class="stat-tag">Applications</span>
+        </div>
+
+        <h2>{{ stats?.totalApplications ?? applications.length }}</h2>
+
+        <p>Total Job Applications</p>
+
+      </div>
+
+      <div class="stat-card pending-card">
+
+        <div class="stat-top">
+          <div class="stat-icon">◷</div>
+          <span class="stat-tag">Pending</span>
+        </div>
+
+        <h2>{{ stats?.pendingApplications ?? pendingApplications }}</h2>
+
+        <p>Pending Applications</p>
+
+      </div>
+
+    </section>
+
+    <!-- STUDENT MANAGEMENT -->
+    <section class="management-section">
+
+      <div class="section-heading">
+
+        <div>
+          <h2>Student Management</h2>
+          <p>View and manage registered students</p>
+        </div>
+
+        <span class="count-badge">
+          {{ students.length }} Students
+        </span>
+
+      </div>
+
+      <div class="table-wrapper">
+
+        <table>
+
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Student Name</th>
+              <th>Email</th>
+              <th>Branch</th>
+              <th>CGPA</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr *ngFor="let student of students">
+
+              <td>#{{ student.id }}</td>
+
+              <td class="primary-cell">
+                {{ student.fullName || 'N/A' }}
+              </td>
+
+              <td>{{ student.email || 'N/A' }}</td>
+
+              <td>{{ student.branch || 'N/A' }}</td>
+
+              <td>{{ student.cgpa ?? 'N/A' }}</td>
+
+              <td>
+                <button class="delete-btn"
+                        (click)="deleteUser(student.id)">
+                  Delete
+                </button>
+              </td>
+
+            </tr>
+
+            <tr *ngIf="!loading && students.length === 0">
+
+              <td colspan="6" class="empty-state">
+                No students found.
+              </td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </section>
+
+    <!-- RECRUITER MANAGEMENT -->
+    <section class="management-section">
+
+      <div class="section-heading">
+
+        <div>
+          <h2>Recruiter Management</h2>
+          <p>View registered recruiters and company details</p>
+        </div>
+
+        <span class="count-badge">
+          {{ recruiters.length }} Recruiters
+        </span>
+
+      </div>
+
+      <div class="table-wrapper">
+
+        <table>
+
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Recruiter Name</th>
+              <th>Email</th>
+              <th>Company</th>
+              <th>Designation</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr *ngFor="let recruiter of recruiters">
+
+              <td>#{{ recruiter.id }}</td>
+
+              <td class="primary-cell">
+                {{ recruiter.fullName || 'N/A' }}
+              </td>
+
+              <td>{{ recruiter.email || 'N/A' }}</td>
+
+              <td>{{ recruiter.companyName || 'N/A' }}</td>
+
+              <td>{{ recruiter.designation || 'N/A' }}</td>
+
+              <td>
+                <button class="delete-btn"
+                        (click)="deleteUser(recruiter.id)">
+                  Delete
+                </button>
+              </td>
+
+            </tr>
+
+            <tr *ngIf="!loading && recruiters.length === 0">
+
+              <td colspan="6" class="empty-state">
+                No recruiters found.
+              </td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </section>
+
+    <!-- JOB MANAGEMENT -->
+    <section class="management-section">
+
+      <div class="section-heading">
+
+        <div>
+          <h2>Job Management</h2>
+          <p>Monitor and manage all job postings</p>
+        </div>
+
+        <span class="count-badge">
+          {{ jobs.length }} Jobs
+        </span>
+
+      </div>
+
+      <div class="table-wrapper">
+
+        <table>
+
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Job Title</th>
+              <th>Location</th>
+              <th>Job Type</th>
+              <th>Salary</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr *ngFor="let job of jobs">
+
+              <td>#{{ job.id }}</td>
+
+              <td class="primary-cell">
+                {{ job.title || 'N/A' }}
+              </td>
+
+              <td>{{ job.location || 'N/A' }}</td>
+
+              <td>
+                <span class="type-badge">
+                  {{ job.jobType || 'N/A' }}
+                </span>
+              </td>
+
+              <td>{{ job.salary ?? 'N/A' }}</td>
+
+              <td>
+                <button class="delete-btn"
+                        (click)="deleteJob(job.id)">
+                  Delete
+                </button>
+              </td>
+
+            </tr>
+
+            <tr *ngIf="!loading && jobs.length === 0">
+
+              <td colspan="6" class="empty-state">
+                No jobs found.
+              </td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </section>
+
+    <!-- APPLICATION MANAGEMENT -->
+    <section class="management-section">
+
+      <div class="section-heading">
+
+        <div>
+          <h2>Application Management</h2>
+          <p>Track student applications across the platform</p>
+        </div>
+
+        <span class="count-badge">
+          {{ applications.length }} Applications
+        </span>
+
+      </div>
+
+      <div class="table-wrapper">
+
+        <table>
+
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Student</th>
+              <th>Job Title</th>
+              <th>Status</th>
+              <th>Applied Date</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr *ngFor="let application of applications">
+
+              <td>#{{ application.id }}</td>
+
+              <td class="primary-cell">
+                {{ getStudentName(application) }}
+              </td>
+
+              <td>
+                {{ getJobTitle(application) }}
+              </td>
+
+              <td>
+
+                <span class="status-badge"
+                      [ngClass]="(application.status || 'Pending').toLowerCase().replace(' ', '-')">
+
+                  {{ application.status || 'Pending' }}
+
+                </span>
+
+              </td>
+
+              <td>
+                {{
+                  application.appliedAt
+                    ? (application.appliedAt | date:'mediumDate')
+                    : 'N/A'
+                }}
+              </td>
+
+            </tr>
+
+            <tr *ngIf="!loading && applications.length === 0">
+
+              <td colspan="5" class="empty-state">
+                No applications found.
+              </td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="dashboard-footer">
+
+      <p>© 2026 PlaceX AI. Admin Control Panel.</p>
+
+      <span>Secure Administration</span>
+
+    </footer>
+
+  </main>
+
+</div>

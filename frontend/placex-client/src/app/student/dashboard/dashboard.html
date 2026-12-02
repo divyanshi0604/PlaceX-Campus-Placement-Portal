@@ -1,0 +1,258 @@
+
+<div class="dashboard">
+
+  <!-- HEADER -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-logo">P</div>
+      <div class="brand-info">
+        <h2>PlaceX AI</h2>
+        <span>Student Portal</span>
+      </div>
+    </div>
+
+    <nav>
+      <a href="#overview">Overview</a>
+      <a href="#jobs">Available Jobs</a>
+      <a href="#applications">My Applications</a>
+    </nav>
+
+    <div class="header-actions">
+      <span class="student-label">Student</span>
+      <button class="logout" (click)="logout()">Logout</button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="content">
+
+    <!-- WELCOME -->
+    <section class="welcome" id="overview">
+      <div>
+        <p class="eyebrow">STUDENT PORTAL</p>
+        <h1>Welcome, {{ student?.fullName || 'Student' }}!</h1>
+        <p>Explore opportunities and manage your placement journey.</p>
+      </div>
+
+      <button class="refresh-btn"
+              (click)="loadDashboard()"
+              [disabled]="loading">
+        {{ loading ? 'Loading...' : '↻ Refresh Data' }}
+      </button>
+    </section>
+
+    <!-- LOADING -->
+    <div class="message" *ngIf="loading">
+      Loading your dashboard...
+    </div>
+
+    <!-- SUCCESS -->
+    <div class="success" *ngIf="successMessage">
+      ✓ {{ successMessage }}
+    </div>
+
+    <!-- ERROR -->
+    <div class="error" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </div>
+
+    <!-- PROFILE -->
+    <section class="profile-card">
+      <h2>My Profile</h2>
+
+      <div class="profile-details">
+        <div>
+          <span>Full Name</span>
+          <strong>{{ student?.fullName || '-' }}</strong>
+        </div>
+
+        <div>
+          <span>Email</span>
+          <strong>{{ student?.email || '-' }}</strong>
+        </div>
+
+        <div>
+          <span>Branch</span>
+          <strong>{{ student?.branch || '-' }}</strong>
+        </div>
+
+        <div>
+          <span>CGPA</span>
+          <strong>{{ student?.cgpa ?? '-' }}</strong>
+        </div>
+
+        <div>
+          <span>Graduation Year</span>
+          <strong>{{ student?.graduationYear ?? '-' }}</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATISTICS -->
+    <section class="stats">
+
+      <div class="stat-card">
+        <span>Available Jobs</span>
+        <h2>{{ jobs.length }}</h2>
+      </div>
+
+      <div class="stat-card">
+        <span>My Applications</span>
+        <h2>{{ applications.length }}</h2>
+      </div>
+
+      <div class="stat-card">
+        <span>Pending Applications</span>
+        <h2>{{ pendingApplications }}</h2>
+      </div>
+
+    </section>
+
+    <!-- AVAILABLE JOBS -->
+    <section class="data-section" id="jobs">
+
+      <div class="section-heading">
+        <div>
+          <h2>Available Opportunities</h2>
+          <p>Discover jobs posted by recruiters.</p>
+        </div>
+
+        <span>{{ jobs.length }} Jobs</span>
+      </div>
+
+      <!-- JOB CARDS -->
+      <div class="job-grid">
+
+        <article class="job-card" *ngFor="let job of jobs">
+
+          <div class="job-card-header">
+            <div>
+              <h3>{{ job.title || 'Untitled Job' }}</h3>
+              <p>{{ job.companyName || 'Company' }}</p>
+            </div>
+
+            <span class="job-type">
+              {{ job.jobType || 'Full Time' }}
+            </span>
+          </div>
+
+          <div class="job-details">
+
+            <p>
+              <strong>Location:</strong>
+              {{ job.location || 'Not specified' }}
+            </p>
+
+            <p>
+              <strong>Salary:</strong>
+              {{ job.salary != null ? (job.salary | currency:'INR':'symbol':'1.0-0') : 'Not disclosed' }}
+            </p>
+
+            <p>
+              <strong>Minimum CGPA:</strong>
+              {{ job.minCGPA ?? 'Not specified' }}
+            </p>
+
+            <p>
+              <strong>Skills:</strong>
+              {{ job.requiredSkills || 'As per job description' }}
+            </p>
+
+          </div>
+
+          <button class="apply-btn"
+                  [disabled]="hasApplied(job.id) || applyingJobId === job.id || applyingJobId !== null"
+                  (click)="applyJob(job.id)">
+
+            {{
+              hasApplied(job.id)
+                ? 'Already Applied'
+                : applyingJobId === job.id
+                  ? 'Applying...'
+                  : 'Apply Now'
+            }}
+
+          </button>
+
+        </article>
+
+      </div>
+
+      <!-- EMPTY JOBS -->
+      <div class="empty-state" *ngIf="!loading && jobs.length === 0">
+        <h3>No Jobs Available</h3>
+        <p>No jobs available right now. Please check again later.</p>
+      </div>
+
+    </section>
+
+    <!-- APPLICATIONS -->
+    <section class="data-section" id="applications">
+
+      <div class="section-heading">
+        <div>
+          <h2>My Applications</h2>
+          <p>Track the status of your job applications.</p>
+        </div>
+
+        <span>{{ applications.length }} Applications</span>
+      </div>
+
+      <div class="table-wrapper">
+
+        <table>
+          <thead>
+            <tr>
+              <th>Job Title</th>
+              <th>Company</th>
+              <th>Applied On</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr *ngFor="let app of applications">
+
+              <td>
+                {{ app.jobTitle || app.job?.title || 'Job' }}
+              </td>
+
+              <td>
+                {{ app.companyName || app.job?.companyName || '-' }}
+              </td>
+
+              <td>
+                {{ app.appliedAt ? (app.appliedAt | date:'mediumDate') : 'N/A' }}
+              </td>
+
+              <td>
+                <span class="status-badge"
+                      [ngClass]="(app.status || 'Pending').toLowerCase().replace(' ', '-')">
+                  {{ app.status || 'Pending' }}
+                </span>
+              </td>
+
+            </tr>
+
+            <tr *ngIf="!loading && applications.length === 0">
+              <td colspan="4" class="empty-state">
+                You have not applied for any jobs yet.
+              </td>
+            </tr>
+
+          </tbody>
+        </table>
+
+      </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      © 2026 PlaceX AI | Student Portal
+    </footer>
+
+  </main>
+
+</div>

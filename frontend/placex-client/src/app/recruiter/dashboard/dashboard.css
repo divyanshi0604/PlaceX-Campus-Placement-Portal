@@ -1,0 +1,278 @@
+
+.dashboard {
+  min-height: 100vh;
+  background: #f4f7fb;
+  color: #172033;
+  font-family: Arial, sans-serif;
+}
+
+.topbar {
+  background: #101d35;
+  color: white;
+  padding: 22px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+  .topbar h1 {
+    margin: 0;
+    color: #61d6a5;
+  }
+
+  .topbar p {
+    margin: 5px 0 0;
+    color: #c5cede;
+  }
+
+.logout {
+  background: #ef5350;
+  color: white;
+  border: 0;
+  padding: 11px 20px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.content {
+  max-width: 1150px;
+  margin: auto;
+  padding: 35px 20px;
+}
+
+.welcome {
+  margin-bottom: 25px;
+}
+
+  .welcome h2 {
+    font-size: 27px;
+    margin-bottom: 8px;
+  }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+.stat-card,
+.form-section,
+.job-card,
+.application-card {
+  background: white;
+  border-radius: 12px;
+  padding: 22px;
+  box-shadow: 0 3px 14px #14213d12;
+}
+
+  .stat-card span {
+    color: #64748b;
+  }
+
+  .stat-card h2 {
+    font-size: 30px;
+    margin-bottom: 0;
+    color: #087e65;
+  }
+
+.form-section {
+  margin-bottom: 35px;
+}
+
+  .form-section h2,
+  .jobs-section h2,
+  .applicants-section h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+  }
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+  .field label {
+    font-weight: bold;
+    font-size: 14px;
+    color: #334155;
+  }
+
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #d8e0eb;
+    border-radius: 7px;
+    font-size: 14px;
+    outline: none;
+    font-family: inherit;
+  }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: #087e65;
+      box-shadow: 0 0 0 2px #087e651c;
+    }
+
+  .field textarea {
+    resize: vertical;
+  }
+
+.post-btn,
+.view-btn {
+  background: #087e65;
+  color: white;
+  border: 0;
+  padding: 12px 22px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.post-btn {
+  width: 100%;
+}
+
+  .post-btn:hover,
+  .view-btn:hover {
+    background: #06634f;
+  }
+
+.jobs-section {
+  margin-bottom: 35px;
+}
+
+.job-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-top: 18px;
+}
+
+.job-card h3 {
+  margin-top: 0;
+  font-size: 20px;
+}
+
+.company {
+  color: #087e65;
+  font-weight: bold;
+}
+
+.details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: #526078;
+  font-size: 13px;
+  margin: 15px 0;
+}
+
+.skills {
+  color: #526078;
+  font-size: 14px;
+}
+
+.view-btn {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.applicants-section {
+  margin-top: 35px;
+}
+
+.application-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin: 15px 0;
+}
+
+.applicant-info h3 {
+  margin-top: 0;
+}
+
+.applicant-info p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.applicant-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.status {
+  padding: 7px 13px;
+  border-radius: 20px;
+  background: #fff4ce;
+  color: #946200;
+  font-size: 13px;
+}
+
+  .status.accepted {
+    background: #d9f8e7;
+    color: #087443;
+  }
+
+  .status.rejected {
+    background: #ffe1e1;
+    color: #b42318;
+  }
+
+.accept-btn,
+.reject-btn {
+  padding: 9px 15px;
+  border: 0;
+  border-radius: 6px;
+  color: white;
+  cursor: pointer;
+}
+
+.accept-btn {
+  background: #087e65;
+}
+
+.reject-btn {
+  background: #dc4444;
+}
+
+.message {
+  padding: 12px;
+  background: #e0f2fe;
+  border-radius: 7px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 700px) {
+  .stats,
+  .job-grid,
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .application-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .applicant-actions {
+    width: 100%;
+  }
+}
